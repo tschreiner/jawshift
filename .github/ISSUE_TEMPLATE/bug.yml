@@ -1,0 +1,24 @@
+name: Something does not work
+description: Report a problem
+body:
+  - type: markdown
+    attributes:
+      value: "**Please do not upload patient data**, not even without a name. A face can be recognised from its scan."
+  - type: textarea
+    attributes:
+      label: What did you do, and what happened?
+      description: Your code and the full message, if there is one.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: Blender, jawshift, operating system
+      placeholder: Blender 4.2.3, jawshift 0.1.0, Windows 11
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Example
+      options:
+        - label: It also happens with examples/artificial_head.blend

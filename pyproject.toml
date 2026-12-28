@@ -1,0 +1,78 @@
+[project]
+name = "jawshift"
+version = "0.1.0"
+description = "Predict how the face changes when jaw bones are moved, in Python and Blender"
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tedd Schreiner" }]
+requires-python = ">=3.10"
+keywords = ["blender", "bpy", "orthognathic surgery", "soft tissue", "simulation", "maxillofacial", "face"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Typing :: Typed",
+]
+# Kept small on purpose: Blender brings numpy, so only scipy has to be added there.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.12",
+]
+
+[project.optional-dependencies]
+files = [                 # jawshift.load(): work with files instead of Blender objects
+    "scikit-image>=0.22", # surface from voxels (marching cubes)
+    "pynrrd>=1.0",        # segmentations of 3D Slicer
+    "nibabel>=5.0",       # segmentations as NIfTI
+    "trimesh[easy]>=4.4", # STL, PLY, OBJ, OFF, 3MF, GLB
+    "manifold3d>=3.0",    # cutting closed bones
+]
+
+[project.urls]
+Documentation = "https://github.com/tschreiner/jawshift/blob/main/docs/blender.md"
+Source = "https://github.com/tschreiner/jawshift"
+Issues = "https://github.com/tschreiner/jawshift/issues"
+Changelog = "https://github.com/tschreiner/jawshift/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+# PyPI shows the README too, but does not know the links inside the repository.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '!\[(.*?)\]\((?!https?:)(.*?)\)'
+replacement = '![\1](https://raw.githubusercontent.com/tschreiner/jawshift/main/\2)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?<!!)\[(.*?)\]\((?!https?:)(.*?)\)'
+replacement = '[\1](https://github.com/tschreiner/jawshift/blob/main/\2)'
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs/*.md", "README*.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B905", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B008", "E501"]
+"tools/*" = ["E501"]

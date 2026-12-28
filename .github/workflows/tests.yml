@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python ${{ matrix.python }}
+      - run: uv pip install -e ".[files]" pytest ruff
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync pytest
+
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libsm6 libxi6 libxkbcommon0 libxrender1 libxxf86vm1
+      - run: uv venv --python 3.11
+      # Blender as a Python module, https://pypi.org/project/bpy
+      - run: uv pip install -e . pytest "bpy==4.2.0" "numpy<2" --extra-index-url https://download.blender.org/pypi/
+      - run: uv run --no-sync pytest tests/test_blender.py

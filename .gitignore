@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.blend1
+
+# Patient data never belongs in this repository
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+*.stl
+*.ply
+*.obj
