@@ -16,15 +16,17 @@ With files, after ``pip install "jawshift[files]"``:
     case.move("mandible", forward=5, up=1)
     case.calculate().save("face after.stl")
 
-With plain numpy arrays: ``SoftTissueModel`` (voxels, fast) and ``FemModel`` (finite elements).
+With plain numpy arrays: ``SoftTissueModel`` (voxels, fast), ``FemModel`` (finite elements) and
+``TetraModel`` (tetrahedra that follow skin and bones, needs ``jawshift[tetra]``).
 """
 from .errors import CaseError
 from .fem import FemModel, FemParams, FemSolution
 from .solver import Params, SoftTissueModel, Solution
+from .tetra import TetraModel, TetraParams, TetraSolution
 
 __version__ = "0.1.0"
 __all__ = ["Case", "CaseError", "FemModel", "FemParams", "FemSolution", "Params", "Part", "Result", "SoftTissueModel",
-           "Solution", "load"]
+           "Solution", "TetraModel", "TetraParams", "TetraSolution", "load"]
 
 
 def __getattr__(name):

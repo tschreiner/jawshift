@@ -275,7 +275,10 @@ class Case:
 
     # calculating and saving --------------------------------------------------------------
     def calculate(self, voxel_size=None, method="voxel"):
-        """``method``: "voxel" is fast, "fem" (finite elements) is slower and exact for large turns."""
+        """``method``: "voxel" is fast, "fem" (finite elements) is slower and exact for large turns.
+
+        "tetra" uses tetrahedra that follow skin and bones and needs ``jawshift[tetra]``.
+        """
         if not self.skin:
             raise CaseError("need_skin", "no part is marked as skin")
         if not self.bones:

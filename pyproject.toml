@@ -32,6 +32,9 @@ files = [                 # jawshift.load(): work with files instead of Blender 
     "trimesh[easy]>=4.4", # STL, PLY, OBJ, OFF, 3MF, GLB
     "manifold3d>=3.0",    # cutting closed bones
 ]
+tetra = [                 # method="tetra"
+    "numba>=0.60",        # compiles loops that NumPy cannot express
+]
 
 [project.urls]
 Documentation = "https://github.com/tschreiner/jawshift/blob/main/docs/blender.md"

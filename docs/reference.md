@@ -10,9 +10,9 @@ The skin, the bones and how far each bone was moved.
 |---|---|---|
 | `skin` | `bpy.types.Object` | mesh object with the skin |
 | `bones` | list of objects, or `bpy.types.Collection` | all bones, also those that stay in place |
-| `voxel_size` | float | edge of the cubes in mm, 4 for `"voxel"` and 3 for `"fem"` if left out; smaller is slower, not necessarily better |
+| `voxel_size` | float | edge of the cubes in mm, 4 for `"voxel"` and 3 for `"fem"` if left out; for `"tetra"` the longest edge of the tetrahedra inside the tissue, 6 if left out; smaller is slower, not necessarily better |
 | `mm_per_unit` | float | length of one Blender unit in mm; found automatically if left out |
-| `method` | str | `"voxel"` is fast, `"fem"` (finite elements) is slower and exact for large turns, see [Two methods](how-it-works.md#two-methods) |
+| `method` | str | `"voxel"` is fast, `"fem"` (finite elements) is slower and exact for large turns, `"tetra"` uses tetrahedra that follow skin and bones and needs `jawshift[tetra]`, see [Three methods](how-it-works.md#three-methods) |
 | `gaps` | list of objects | only `"fem"`: closed meshes, soft tissue inside is taken out |
 | `loose` | list of objects | only `"fem"`: closed meshes, soft tissue inside does not stick to the bone |
 
@@ -53,3 +53,5 @@ Problems you can solve yourself. `error.code` is a short fixed word (`"apart"`, 
 | `Params` | its cube size, Poisson's ratio, tolerance |
 | `FemModel(skin, bones, params, gaps=(), loose=())` | the finite element method with NumPy arrays |
 | `FemParams` | its cube size, Poisson's ratio, tolerance; `large_turns=False` treats turns as small and is faster |
+| `TetraModel(skin, bones, params)` | the mass tensor method with NumPy arrays, needs `jawshift[tetra]` |
+| `TetraParams` | its size of the tetrahedra, Poisson's ratio, tolerance; `up` is the direction to the top of the head |

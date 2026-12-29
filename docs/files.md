@@ -11,7 +11,7 @@ case.move("Mandible", forward=5, up=1)        # mm
 case.calculate().save("face after.stl")
 ```
 
-`case.calculate(method="fem")` calculates with finite elements instead, see [Two methods](how-it-works.md#two-methods).
+`case.calculate(method="fem")` calculates with finite elements instead, see [Three methods](how-it-works.md#three-methods).
 
 Movements are named from the patient's view: `forward`, `up`, `left` in mm, and the turns `front_up`, `front_left`, `left_up` in degrees.
 
@@ -61,6 +61,6 @@ solution = model.solve([matrix_4x4, ...])     # one matrix for each bone, also f
 new_vertices = skin_vertices + solution.displacement(skin_vertices)
 ```
 
-`FemModel` is used in the same way and calculates with finite elements. [How it works](how-it-works.md#two-methods) compares both.
+`FemModel` and `TetraModel` are used in the same way, `TetraModel` needs [one more package](install.md#for-methodtetra). [How it works](how-it-works.md#three-methods) compares them.
 
 Building the model takes much of the time. You can call `solve` for as many plans as you like.

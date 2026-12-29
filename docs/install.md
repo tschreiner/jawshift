@@ -50,6 +50,17 @@ Only the calculation, with NumPy arrays:
 pip install jawshift
 ```
 
+## For `method="tetra"`
+
+The [third method](how-it-works.md#three-methods) needs [Numba](https://numba.pydata.org), which compiles its solver:
+
+```
+pip install "jawshift[tetra]"
+blender --background --python install_in_blender.py -- "jawshift[tetra]"
+```
+
+The second line is for Blender. To remove it there, also delete the folders `numba`, `llvmlite` and `llvmlite.libs`.
+
 ## Problems
 
 | Message | What to do |

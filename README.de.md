@@ -19,7 +19,7 @@ teile["Unterkiefer"].location.y -= 8    # Knochen wie jedes andere Objekt bewege
 sim.update()                            # das Gesicht folgt
 ```
 
-Die erste Berechnung dauert etwa 5 Sekunden, jede weitere Planung 1 bis 2 Sekunden. Für den genaueren Blick gibt es eine zweite Methode mit finiten Elementen, `Simulation(..., method="fem")`, sie braucht 10 bis 20 Sekunden. [Welche soll ich nehmen? (Englisch)](docs/how-it-works.md#two-methods)
+Die erste Berechnung dauert etwa 5 Sekunden, jede weitere Planung 1 bis 2 Sekunden. Für den genaueren Blick gibt es eine zweite Methode mit finiten Elementen, `Simulation(..., method="fem")`, sie braucht 10 bis 20 Sekunden. Eine dritte, `"tetra"`, liefert eine zweite Meinung und braucht ein weiteres Paket. [Welche soll ich nehmen? (Englisch)](docs/how-it-works.md#three-methods)
 
 > **Das ist eine Simulation, kein Medizinprodukt.** Triff damit keine Behandlungsentscheidungen. [Wie genau ist das? (Englisch)](docs/how-it-works.md#how-accurate-is-it)
 

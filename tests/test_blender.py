@@ -234,6 +234,15 @@ def test_finite_elements_with_a_gap(head):
         Simulation(skin, bones, method="magic")
 
 
+def test_tetrahedra(head):
+    pytest.importorskip("numba")
+    skin, *bones = head
+    move = {bones[1]: Matrix.Translation(FORWARD)}
+    cubes, tetra = (Simulation(skin, bones, method=m).predict(move).offsets()[:, 1] for m in ("fem", "tetra"))
+    chin = nearest(skin, (0, -58, -14))
+    assert -5 < tetra[chin] < -3 and abs(tetra[chin] - cubes[chin]) < 1
+
+
 def problem(code, call):
     with pytest.raises(CaseError) as e:
         call()

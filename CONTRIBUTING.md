@@ -10,7 +10,7 @@ With [uv](https://docs.astral.sh/uv/):
 
 ```
 uv venv
-uv pip install -e ".[files]" pytest ruff
+uv pip install -e ".[files,tetra]" pytest ruff
 ```
 
 ## Test
@@ -23,7 +23,7 @@ uv run --no-sync ruff check .
 The tests for `jawshift.blender` are skipped there, because they need Blender. Install jawshift and pytest once into your Blender, then run them inside it:
 
 ```
-blender --background --python tools/install_in_blender.py -- jawshift pytest
+blender --background --python tools/install_in_blender.py -- "jawshift[tetra]" pytest
 blender --background --python tools/test_in_blender.py
 ```
 
@@ -35,6 +35,7 @@ They test the code in `src`, not the installed version.
 |---|---|
 | `src/jawshift/solver.py` | the voxel method, only NumPy and SciPy |
 | `src/jawshift/fem.py` | the finite element method, only NumPy and SciPy |
+| `src/jawshift/tetra.py`, `tetra_mesh.py`, `tetra_loops.py` | the mass tensor method: model, tetrahedra, compiled solver; needs the extra `tetra` |
 | `src/jawshift/methods.py` | picks the method by its name |
 | `src/jawshift/surfaces.py` | checks and small repairs of meshes, only NumPy and SciPy |
 | `src/jawshift/blender.py` | everything that touches `bpy` |

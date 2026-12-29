@@ -1,5 +1,6 @@
 """Real-world files: holes, units, axes, planned positions, teeth, segmentations, archives."""
 import zipfile
+from importlib.util import find_spec
 
 import nibabel
 import nrrd
@@ -54,8 +55,9 @@ def test_whole_way_from_folder_to_saved_face(folder, tmp_path):
     back = v[:, 1] > 50
     assert -5 < result.displacement[chin, 1].mean() < -2
     assert np.abs(result.displacement[back]).max() < 1.5
-    fem = case.calculate(method="fem")
-    assert np.abs(fem.displacement - result.displacement)[chin, 1].mean() < 1
+    for method in ("fem", "tetra") if find_spec("numba") else ("fem",):
+        other = case.calculate(method=method)
+        assert np.abs(other.displacement - result.displacement)[chin, 1].mean() < 1
     with pytest.raises(ValueError, match="unknown method"):
         case.calculate(method="magic")
     result.save(tmp_path / "nachher.stl")

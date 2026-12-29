@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv venv --python ${{ matrix.python }}
-      - run: uv pip install -e ".[files]" pytest ruff
+      - run: uv pip install -e ".[files,tetra]" pytest ruff
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync pytest
 
@@ -33,5 +33,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libsm6 libxi6 libxkbcommon0 libxrender1 libxxf86vm1
       - run: uv venv --python 3.11
       # Blender as a Python module, https://pypi.org/project/bpy
-      - run: uv pip install -e . pytest "bpy==4.2.0" "numpy<2" --extra-index-url https://download.blender.org/pypi/
+      - run: uv pip install -e ".[tetra]" pytest "bpy==4.2.0" "numpy<2" --extra-index-url https://download.blender.org/pypi/
       - run: uv run --no-sync pytest tests/test_blender.py

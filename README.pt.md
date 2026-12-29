@@ -19,7 +19,7 @@ partes["Mandibula"].location.y -= 8    # mova o osso como qualquer objeto
 sim.update()                           # o rosto acompanha
 ```
 
-O primeiro cálculo leva cerca de 5 segundos, os seguintes de 1 a 2 segundos. Para uma análise mais precisa há um segundo método, com elementos finitos, `Simulation(..., method="fem")`, que leva de 10 a 20 segundos. [Qual devo usar? (em inglês)](docs/how-it-works.md#two-methods)
+O primeiro cálculo leva cerca de 5 segundos, os seguintes de 1 a 2 segundos. Para uma análise mais precisa há um segundo método, com elementos finitos, `Simulation(..., method="fem")`, que leva de 10 a 20 segundos. Um terceiro, `"tetra"`, serve como segunda opinião e precisa de mais um pacote. [Qual devo usar? (em inglês)](docs/how-it-works.md#three-methods)
 
 > **Isto é uma simulação, não um produto médico.** Não tome decisões de tratamento com base nela. [Qual é a precisão? (em inglês)](docs/how-it-works.md#how-accurate-is-it)
 

@@ -19,7 +19,7 @@ parts["Mandible"].location.y -= 8    # move a bone like any other object
 sim.update()                         # the face follows
 ```
 
-The first calculation takes about 5 seconds, every further plan 1 to 2 seconds. For a closer look there is a second method with finite elements, `Simulation(..., method="fem")`, which takes 10 to 20 seconds. [Which one should I use?](docs/how-it-works.md#two-methods)
+The first calculation takes about 5 seconds, every further plan 1 to 2 seconds. For a closer look there is a second method with finite elements, `Simulation(..., method="fem")`, which takes 10 to 20 seconds. A third one, `"tetra"`, is a second opinion and needs one more package. [Which one should I use?](docs/how-it-works.md#three-methods)
 
 > **This is a simulation, not a medical product.** Do not base treatment decisions on it. [How accurate is it?](docs/how-it-works.md#how-accurate-is-it)
 

@@ -42,7 +42,8 @@ class Simulation:
     bones       mesh objects or a collection; include the bones that stay where they are
     voxel_size  edge of the calculation cubes in mm; each method has its own default
     mm_per_unit length of one Blender unit in mm; found from the size of the skin if left out
-    method      "voxel" is fast, "fem" (finite elements) is slower and exact for large turns
+    method      "voxel" is fast, "fem" (finite elements) is slower and exact for large turns,
+                "tetra" uses tetrahedra that follow skin and bones, needs jawshift[tetra]
     gaps        only for "fem": closed mesh objects, soft tissue inside is taken out (between the lips)
     loose       only for "fem": closed mesh objects, inside them nothing sticks to the bone (at the teeth)
 

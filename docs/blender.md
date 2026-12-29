@@ -99,14 +99,15 @@ To measure a point, ask for its movement:
 plan_a.offset(chin_point)     # Vector, in Blender units
 ```
 
-## Two calculation methods
+## Three calculation methods
 
 ```python
 sim = Simulation(skin, bones)                  # fast, for trying plans
 sim = Simulation(skin, bones, method="fem")    # finite elements, 10 to 20 seconds
+sim = Simulation(skin, bones, method="tetra")  # tetrahedra that follow skin and bones, 10 to 20 seconds
 ```
 
-`"fem"` is the better choice when bones turn by more than about 10 degrees, or for a final look at a plan. Everything else stays the same: `update`, `predict`, `cut` and so on. [How it works](how-it-works.md#two-methods) compares both.
+`"fem"` is the better choice when bones turn by more than about 10 degrees, or for a final look at a plan. Everything else stays the same: `update`, `predict`, `cut` and so on. `"tetra"` is a second opinion that does not depend on cubes. It needs [one more package](install.md#for-methodtetra). [How it works](how-it-works.md#three-methods) compares them.
 
 ### Lips and teeth
 
