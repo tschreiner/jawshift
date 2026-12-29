@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-29)
 
 - third calculation method `"tetra"`: tetrahedra whose surface follows skin and bones, solved with mass tensors; needs `jawshift[tetra]`
 - accuracy: also tested forward, from the face before an operation to the real result, and compared with the cloth simulation of Blender

@@ -1,6 +1,6 @@
 [project]
 name = "jawshift"
-version = "0.1.0"
+version = "0.2.0"
 description = "Predict how the face changes when jaw bones are moved, in Python and Blender"
 dynamic = ["readme"]
 license = "MIT"

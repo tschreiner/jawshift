@@ -14,7 +14,7 @@ body:
     attributes:
       label: Versions
       description: Blender, jawshift, operating system
-      placeholder: Blender 4.2.3, jawshift 0.1.0, Windows 11
+      placeholder: Blender 4.2.3, jawshift 0.2.0, Windows 11
     validations:
       required: true
   - type: checkboxes

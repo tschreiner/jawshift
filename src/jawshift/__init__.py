@@ -24,7 +24,7 @@ from .fem import FemModel, FemParams, FemSolution
 from .solver import Params, SoftTissueModel, Solution
 from .tetra import TetraModel, TetraParams, TetraSolution
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["Case", "CaseError", "FemModel", "FemParams", "FemSolution", "Params", "Part", "Result", "SoftTissueModel",
            "Solution", "TetraModel", "TetraParams", "TetraSolution", "load"]
 
