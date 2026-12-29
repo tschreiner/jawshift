@@ -45,7 +45,8 @@ class Grid:
     def around(cls, meshes, h, margin=4):
         lo = np.min([v.min(0) for v, _ in meshes], axis=0) - margin * h
         hi = np.max([v.max(0) for v, _ in meshes], axis=0) + margin * h
-        shape = np.maximum(np.ceil((hi - lo) / h - 1e-9), 1).astype(int)
+        # A size that is a whole number of voxels must not get one more through rounding errors.
+        shape = np.maximum(np.ceil((hi - lo) / h - 1e-3), 1).astype(int)
         return cls((lo + hi) / 2 - shape * h / 2 + h / 2, h, tuple(int(n) for n in shape))
 
     def index(self, points):

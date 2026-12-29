@@ -64,6 +64,14 @@ def test_grid_is_centred_with_margin():
     np.testing.assert_allclose(grid.centers((np.array(grid.shape) - 1) / 2), [5, 10, 15])
 
 
+def test_rounding_errors_do_not_change_the_grid():
+    corners = np.array([[-60.0, -60, -60], [60, 60, 60]])  # exactly 30 voxels wide
+    exact = st.Grid.around([(corners, None)], 4.0)
+    for noise in (-1e-5, 1e-5):  # mm, about what the float32 coordinates of Blender lose
+        grid = st.Grid.around([(corners * (1 + noise / 60), None)], 4.0)
+        assert grid.shape == exact.shape and np.allclose(grid.origin, exact.origin, atol=1e-3)
+
+
 def test_inside_test_on_a_sphere_and_with_a_gap():
     trimesh = pytest.importorskip("trimesh")
     ball = trimesh.creation.icosphere(3, 10.0)

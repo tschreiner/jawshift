@@ -4,6 +4,7 @@
 
 - third calculation method `"tetra"`: tetrahedra whose surface follows skin and bones, solved with mass tensors; needs `jawshift[tetra]`
 - accuracy: also tested forward, from the face before an operation to the real result, and compared with the cloth simulation of Blender
+- fixed: rounding errors could shift the calculation grid by half a voxel when the size of the head was a whole number of voxels
 
 ## 0.1.0 (2026-12-28)
 
